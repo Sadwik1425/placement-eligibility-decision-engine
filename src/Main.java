@@ -7,54 +7,56 @@ public class Main {
         double percentage = sc.nextDouble();
         int backlogs = sc.nextInt();
         int graduationYear = sc.nextInt();
+        int skillCount = sc.nextInt();
+        String[] skills = new String[skillCount];
 
-        Candidate candidate = new Candidate(name,
-              percentage,
-              backlogs,
-              graduationYear
-        );
+        for(int i=0; i<skillCount; i++) {
+            skills[i] =sc.next();
+        }
 
-        Job job = new Job(
-            "Infosys",
-            "Java Developer",
-            65.0,
-            0,
-            2026
-        );
         
-        EligibilityRule[] rules = {
-          new PercentageRule(),
-          new BacklogRule(),
-          new GraduationYearRule(),
-        };
 
+        int jobCount=sc.nextInt();
+        Job[] jobs = new Job[jobCount];
+
+        Candidate candidate = new Candidate(name, percentage, backlogs, graduationYear, skills);
+       
+        for(int i=0; i<jobCount; i++) {
+             String company = sc.next();
+             String role = sc.next();
+             double minimumPercentage = sc.nextDouble();
+             int maximumBacklogs = sc.nextInt();
+             int requiredGraduationYear = sc.nextInt();
+             int requiredSkillCount = sc.nextInt();
+              String[] requiredSkills = new String[requiredSkillCount];
+
+              for(int j=0; j<requiredSkillCount; j++) {
+                requiredSkills[j] = sc.next();
+              }
+               jobs[i] = new Job(company, role, minimumPercentage, maximumBacklogs, requiredGraduationYear, requiredSkills);
+        }
        
 
-         System.out.println("===================================");
-         System.out.println("PLACEMENT ELIGIBILITY RESULT");
-         System.out.println("===================================");
-
+         System.out.println("AVAILABLE JOBS");
+        for(int i=0; i<jobCount; i++) {
+      System.out.println(i+1 + ". " + jobs[i].getCompany() + " - " +  jobs[i].getRole());
+    }
+        Job selectedJob = jobs[sc.nextInt() - 1];
          System.out.println();
         System.out.println("Candidate: " + candidate.getName());
-        System.out.println("Company: " + job.getCompany());
-        System.out.println("Role: " + job.getRole());
+        System.out.println("Company: " + selectedJob.getCompany());
+        System.out.println("Role: " + selectedJob.getRole());
         System.out.println();
-
-        boolean eligible = true;
-           for(int i=0; i<rules.length; i++) {
-              boolean isPass = rules[i].check(candidate, job);
-              System.out.println(rules[i].getRuleName() + " : " + (isPass ? "Pass" : "Fail"));
-              if(!isPass) {
-                 eligible = false;
-              }
-           }
+        
+        EligibilityChecker e = new EligibilityChecker();
+        boolean eligible = e.evaluate(candidate, selectedJob);
+           
           
        
-            System.out.println("Final Result   : " + (eligible ? "Eligible" : "Not Eligible"));
+        System.out.println("Final Result   : " + (eligible ? "Eligible" : "Not Eligible"));
         System.out.println("========================================");
-
-
-
+        System.out.println();
+   
         sc.close();
 
     }
